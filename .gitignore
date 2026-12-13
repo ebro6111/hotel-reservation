@@ -1,2 +1,15 @@
 frontend/bootstrap-5.3.8-dist
 backend/node_modules
+env
+
+# Log files
+*.log
+
+# Build output
+dist/
+build/
+
+# System and editor files
+.DS_Store
+Thumbs.db
+.vscode/
