@@ -49,3 +49,43 @@ if (form) {
         }
     });
 }
+
+// admin.html: READ and DELETE 
+const rows = $("bookingRows");
+
+async function loadBookings() {
+    try {
+        const bookings = await api(API);
+        rows.replaceChildren();
+
+        if (!bookings.length) showMessage("No reservations yet.", "info");
+
+        bookings.forEach(b => {
+            const tr = rows.insertRow();
+            // textContent keeps user input from running as HTML
+            ["id", ...FIELDS].forEach(f => tr.insertCell().textContent = b[f] ?? "");
+
+            const actions = tr.insertCell();
+            actions.className = "text-nowrap";
+            actions.innerHTML = `
+                <a class="btn btn-sm btn-primary" href="booking.html?id=${Number(b.id)}">Edit</a>
+                <button class="btn btn-sm btn-danger">Delete</button>`;
+            actions.querySelector("button").onclick = () => deleteBooking(b.id);
+        });
+    } catch (err) {
+        showMessage(err.message, "danger");
+    }
+}
+
+async function deleteBooking(id) {
+    if (!confirm("Delete this reservation?")) return;
+    try {
+        const result = await api(`${API}/${id}`, "DELETE");
+        showMessage(result.message);
+        await loadBookings();
+    } catch (err) {
+        showMessage(err.message, "danger");
+    }
+}
+
+if (rows) loadBookings();
