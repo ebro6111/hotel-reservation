@@ -1,0 +1,259 @@
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+}
+
+section {
+    scroll-margin-top: 75px;
+}
+
+
+.navbar-brand {
+    font-size: 30px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
+    color: #ffc107;
+}
+
+.navbar-nav .nav-link {
+    font-size: 17px;
+    font-weight: 600;
+    font-style: italic;
+    transition: 0.3s;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #ffc107;
+}
+
+.navbar-nav .nav-link.active {
+    color: #ffc107;
+}
+
+
+.hero {
+    background-color: #6c757d;
+}
+
+#home h1 {
+    line-height: 1.2;
+}
+
+#home p {
+    line-height: 1.8;
+}
+
+.hero-img {
+    width: 100%;
+    max-height: 500px;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.hero-img:hover {
+    transform: scale(1.03);
+}
+
+section h2 {
+    font-weight: 800;
+}
+
+
+.room-card {
+    border: none;
+    overflow: hidden;
+    transition: 0.4s;
+}
+
+.room-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.18) !important;
+}
+
+.room-card .card-img-top {
+    height: 240px;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.room-card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+.price-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 14px;
+}
+
+.room-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #6c757d;
+    font-size: 14px;
+}
+
+.room-info i {
+    color: #ffc107;
+}
+
+
+.service-card {
+    border: none;
+    transition: 0.4s;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+}
+
+.service-icon {
+    font-size: 50px;
+    color: #ffc107;
+}
+
+.about-img {
+    width: 100%;
+    max-height: 450px;
+    object-fit: cover;
+}
+
+.about-box {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.about-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 7px 15px rgba(0, 0, 0, 0.1);
+}
+
+
+.booking-card {
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#booking .form-control,
+#booking .form-select {
+    border: 1px solid #aaa;
+    transition: 0.3s;
+}
+
+#booking .form-control:focus,
+#booking .form-select:focus {
+    border-color: #ffc107;
+    box-shadow: 0 0 5px rgba(255, 193, 7, 0.4);
+}
+
+
+.contact-card {
+    border: none;
+    transition: 0.4s;
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+#contact .form-control {
+    border: 1px solid #aaa;
+}
+
+#contact .form-control:focus {
+    border-color: #ffc107;
+    box-shadow: 0 0 5px rgba(255, 193, 7, 0.4);
+}
+
+
+footer {
+    margin-top: 50px;
+}
+
+footer a {
+    margin-bottom: 8px;
+    transition: 0.3s;
+}
+
+footer a:hover {
+    color: #ffc107 !important;
+}
+
+.social-icon {
+    transition: 0.3s;
+}
+
+.social-icon:hover {
+    transform: scale(1.2);
+@media (max-width: 991px) {
+
+    .navbar-brand {
+        font-size: 25px;
+    }
+
+    #home h1 {
+        font-size: 42px;
+    }
+
+}
+
+
+@media (max-width: 767px) {
+
+    #home {
+        text-align: center;
+    }
+
+    #home h1 {
+        font-size: 35px;
+    }
+
+    .hero-img {
+        max-height: 350px;
+    }
+
+    .room-info {
+        flex-direction: column;
+    }
+
+}
+
+
+@media (max-width: 575px) {
+
+    .navbar-brand {
+        font-size: 22px;
+    }
+
+    #home h1 {
+        font-size: 30px;
+    }
+
+    #home p {
+        font-size: 16px;
+    }
+
+    .room-card .card-img-top {
+        height: 200px;
+    }
+
+}}
