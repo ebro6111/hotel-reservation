@@ -1,23 +1,28 @@
-const express=require("express");
-const path =require("path");
-const mysql=require("mysql2");
+const express = require("express");
+const path = require("path");
+const mysql = require("mysql2");
 
-const app=express();
-const port=3000;
+const app = express();
+const PORT = 3000;
 
-//writte middleware
+const asyncHandler = (fn) => (req, res, next) => {
+    Promise.resolve(fn(req, res, next)).catch(next);
+};
+
+// Middleware
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "../frontend")));
 
-//database connecting rule
-const db=mysql.createConnection({
+// Database connection
+const db = mysql.createConnection({
     host: "localhost",
     user: "root",
     password: "", // write your MySQL password here
     database: "ebro_hotel",
     dateStrings: true
 });
-db.connect(err=>{
+
+db.connect(err => {
     if (err) {
         console.log("Database connection failed:", err.message);
         return;
@@ -25,8 +30,9 @@ db.connect(err=>{
     console.log("Database connected");
 });
 
- const clean = (body = {}, names) => names.map(n => String(body[n] ?? "").trim());
-const notFound = res => res.status(404).json({ message: "Reservation not found." });
+const clean = (body = {}, names) => names.map(n => String(body[n] ?? "").trim());
+const notFound = (res, message = "Reservation not found.") =>
+    res.status(404).json({ message });
 
 // JOIN the three tables so the frontend gets names instead of ids
 const BOOKINGS = `
@@ -40,9 +46,6 @@ const BOOKINGS = `
 async function readBooking(body = {}) {
     const values = clean(body, ["fullname", "email", "phone", "room", "checkin", "checkout", "guests"]);
     const [fullname, email, phone, room, checkin, checkout, guests] = values;
-
-   const asyncHandler = fn => (req, res, next) =>
-    Promise.resolve(fn(req, res, next)).catch(next);
 
     if (values.some(v => !v)) return { error: "Please fill in all required fields." };
     if (checkout <= checkin) return { error: "Check-out date must be after check-in date." };
@@ -60,7 +63,6 @@ async function readBooking(body = {}) {
     const request = String(body.request ?? "").trim();
     return { values: [customer.insertId, rooms[0].id, checkin, checkout, guests, request] };
 }
-
 
 app.post("/api/bookings", asyncHandler(async (req, res) => {
     const { values, error } = await readBooking(req.body);
@@ -104,7 +106,7 @@ app.delete("/api/bookings/:id", asyncHandler(async (req, res) => {
     const [result] = await db.promise().execute("DELETE FROM bookings WHERE id = ?", [req.params.id]);
     if (!result.affectedRows) return notFound(res);
     res.json({ message: "Reservation deleted." });
-})); 
+}));
 
 app.post("/api/messages", asyncHandler(async (req, res) => {
     const values = clean(req.body, ["name", "email", "subject", "message"]);
@@ -142,6 +144,7 @@ app.use((err, req, res, next) => {
     console.error(err);
     res.status(500).json({ message: "Server error. Check the terminal." });
 });
-app.listen(port,()=>{
-     console.log(`Server running at http://localhost:${PORT}`)
-})
+
+app.listen(PORT, () => {
+    console.log(`Server running at http://localhost:${PORT}`);
+});
