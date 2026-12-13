@@ -89,3 +89,59 @@ async function deleteBooking(id) {
 }
 
 if (rows) loadBookings();
+
+// index.html: send a contact message 
+const contactForm = $("contactForm");
+
+if (contactForm) {
+    contactForm.addEventListener("submit", async event => {
+        event.preventDefault();
+        const data = {
+            name: $("contactName").value,
+            email: $("contactEmail").value,
+            subject: $("contactSubject").value,
+            message: $("contactMessage").value
+        };
+
+        try {
+            const result = await api("/api/messages", "POST", data);
+            showMessage(result.message, "success", "contactAlert");
+            contactForm.reset();
+        } catch (err) {
+            showMessage(err.message, "danger", "contactAlert");
+        }
+    });
+}
+
+// admin.html: show and delete messages
+const messageRows = $("messageRows");
+
+async function loadMessages() {
+    try {
+        const messages = await api("/api/messages");
+        messageRows.replaceChildren();
+
+        messages.forEach(m => {
+            const tr = messageRows.insertRow();
+            ["id", "name", "email", "subject", "message"].forEach(f => tr.insertCell().textContent = m[f]);
+
+            const button = document.createElement("button");
+            button.className = "btn btn-sm btn-danger";
+            button.textContent = "Delete";
+            button.onclick = async () => {
+                if (!confirm("Delete this message?")) return;
+                try {
+                    await api(`/api/messages/${m.id}`, "DELETE");
+                    await loadMessages();
+                } catch (err) {
+                    showMessage(err.message, "danger");
+                }
+            };
+            tr.insertCell().append(button);
+        });
+    } catch (err) {
+        showMessage(err.message, "danger");
+    }
+}
+
+if (messageRows) loadMessages();
