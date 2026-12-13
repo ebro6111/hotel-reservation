@@ -61,20 +61,9 @@ customers  1 ──── N  messages
 
 ## 🚀 Getting Started
 
-1. Start MySQL and run `backend/booking.sql`.
-   **Warning:** the script drops the existing tables, so their data is deleted.
-2. Set your MySQL password in `backend/server.js`.
-3. Install and start the server:
+ Open http://localhost:3000 (the admin page is at `/admin.html`).
 
-   ```bash
-   cd backend
-   npm install
-   npm start
-   ```
 
-4. Open http://localhost:3000 (the admin page is at `/admin.html`).
-
----
 
 ## 🔌 API Endpoints
 
@@ -89,8 +78,3 @@ customers  1 ──── N  messages
 | GET | `/api/messages` | List all messages |
 | DELETE | `/api/messages/:id` | Delete a message |
 
----
-
-## ⚠️ Limitations
-
-The admin page has no login yet. Add authentication before putting the site online.
