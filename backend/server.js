@@ -15,7 +15,7 @@ const db=mysql.createConnection({
     user: "root",
     password: "", // write your MySQL password here
     database: "ebro_hotel",
-    dateStrings: tru
+    dateStrings: true
 });
 db.connect(err=>{
     if (err) {
@@ -106,7 +106,42 @@ app.delete("/api/bookings/:id", asyncHandler(async (req, res) => {
     res.json({ message: "Reservation deleted." });
 })); 
 
+app.post("/api/messages", asyncHandler(async (req, res) => {
+    const values = clean(req.body, ["name", "email", "subject", "message"]);
+    if (values.some(v => !v)) return res.status(400).json({ message: "Please fill in all fields." });
+    const [name, email, subject, message] = values;
 
+    const [customer] = await db.promise().execute(
+        `INSERT INTO customers (fullname, email) VALUES (?, ?)
+         ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id)`,
+        [name, email]
+    );
+    await db.promise().execute(
+        "INSERT INTO messages (customer_id, subject, message) VALUES (?, ?, ?)",
+        [customer.insertId, subject, message]
+    );
+    res.status(201).json({ message: "Your message was sent." });
+}));
+
+app.get("/api/messages", asyncHandler(async (req, res) => {
+    const [rows] = await db.promise().query(`
+        SELECT m.id, c.fullname AS name, c.email, m.subject, m.message
+        FROM messages m
+        JOIN customers c ON c.id = m.customer_id
+        ORDER BY m.id DESC`);
+    res.json(rows);
+}));
+
+app.delete("/api/messages/:id", asyncHandler(async (req, res) => {
+    const [result] = await db.promise().execute("DELETE FROM messages WHERE id = ?", [req.params.id]);
+    if (!result.affectedRows) return notFound(res, "Message not found.");
+    res.json({ message: "Message deleted." });
+}));
+
+app.use((err, req, res, next) => {
+    console.error(err);
+    res.status(500).json({ message: "Server error. Check the terminal." });
+});
 app.listen(port,()=>{
      console.log(`Server running at http://localhost:${PORT}`)
 })
