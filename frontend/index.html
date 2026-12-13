@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ebro Hotel</title>
+    <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container">
+        <a href="#home" class="navbar-brand">EbroHotel</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#hotelNav"
+            aria-controls="hotelNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="hotelNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link active">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#rooms" class="nav-link">Rooms</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#services" class="nav-link">Services</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#about" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="booking.html" class="nav-link">Booking</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact" class="nav-link">Contact</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section id="home" class="hero min-vh-100 d-flex align-items-center">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-12 col-lg-6">
+                <p class="text-warning fw-bold fs-5">WELCOME TO EBRO HOTEL</p>
+                <h1 class="display-3 fw-bold text-white">Enjoy Your <span class="text-warning">Perfect Stay</span></h1>
+                <p class="lead text-white">Experience comfort, luxury and unforgettable moments at Ebro Hotel.</p>
+                <a href="booking.html" class="btn btn-warning btn-lg">Book Now</a>
+                <a href="#rooms" class="btn btn-outline-light btn-lg ms-2">Explore Rooms</a>
+            </div>
+            <div class="col-12 col-lg-6">
+                <img src="img/ebrohotel.png" alt="Ebro Hotel" class="img-fluid rounded shadow hero-img">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Rooms -->
+<section id="rooms" class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p class="text-warning fw-bold">OUR ROOMS</p>
+            <h2 class="display-5 fw-bold">Choose Your Room</h2>
+            <p class="text-secondary">Comfortable rooms designed for your perfect stay.</p>
+        </div>
+        <div class="row g-4">
+
+            <!-- Single Room -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card room-card h-100 shadow">
+                    <div class="position-relative">
+                        <img src="img/SINGLE.png" alt="Single Room" class="card-img-top">
+                        <span class="badge bg-warning text-dark price-badge">$50 / Night</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title fw-bold">Single Room</h3>
+                        <div class="text-warning mb-2">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
+                        </div>
+                        <p class="card-text text-secondary">A comfortable room for one guest with modern facilities.</p>
+                        <div class="room-info">
+                            <span><i class="bi bi-person"></i> 1 Guest</span>
+                            <span><i class="bi bi-wifi"></i> Free WiFi</span>
+                        </div>
+                        <a href="booking.html" class="btn btn-outline-dark w-100 mt-3">Book This Room</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Double Room -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card room-card h-100 shadow">
+                    <div class="position-relative">
+                        <img src="img/double.png" alt="Double Room" class="card-img-top">
+                        <span class="badge bg-warning text-dark price-badge">$80 / Night</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title fw-bold">Double Room</h3>
+                        <div class="text-warning mb-2">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="card-text text-secondary">Spacious room perfect for couples or two guests.</p>
+                        <div class="room-info">
+                            <span><i class="bi bi-people"></i> 2 Guests</span>
+                            <span><i class="bi bi-wifi"></i> Free WiFi</span>
+                        </div>
+                        <a href="booking.html" class="btn btn-outline-dark w-100 mt-3">Book This Room</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deluxe Room -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card room-card h-100 shadow">
+                    <div class="position-relative">
+                        <img src="img/dulix.png" alt="Deluxe Room" class="card-img-top">
+                        <span class="badge bg-warning text-dark price-badge">$120 / Night</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title fw-bold">Deluxe Room</h3>
+                        <div class="text-warning mb-2">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="card-text text-secondary">Enjoy a luxurious room with premium facilities and beautiful design.</p>
+                        <div class="room-info">
+                            <span><i class="bi bi-people"></i> 2 Guests</span>
+                            <span><i class="bi bi-cup-hot"></i> Breakfast</span>
+                        </div>
+                        <a href="booking.html" class="btn btn-outline-dark w-100 mt-3">Book This Room</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Family Room -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card room-card h-100 shadow">
+                    <div class="position-relative">
+                        <img src="img/family.png" alt="Family Room" class="card-img-top">
+                        <span class="badge bg-warning text-dark price-badge">$150 / Night</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title fw-bold">Family Room</h3>
+                        <div class="text-warning mb-2">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
+                        </div>
+                        <p class="card-text text-secondary">Large and comfortable room for families and groups.</p>
+                        <div class="room-info">
+                            <span><i class="bi bi-people"></i> 4 Guests</span>
+                            <span><i class="bi bi-wifi"></i> Free WiFi</span>
+                        </div>
+                        <a href="booking.html" class="btn btn-outline-dark w-100 mt-3">Book This Room</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Executive Room -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card room-card h-100 shadow">
+                    <div class="position-relative">
+                        <img src="img/execlucive.png" alt="Executive Room" class="card-img-top">
+                        <span class="badge bg-warning text-dark price-badge">$200 / Night</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title fw-bold">Executive Room</h3>
+                        <div class="text-warning mb-2">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="card-text text-secondary">Premium room for business travelers and special guests.</p>
+                        <div class="room-info">
+                            <span><i class="bi bi-person"></i> 2 Guests</span>
+                            <span><i class="bi bi-cup-hot"></i> Breakfast</span>
+                        </div>
+                        <a href="booking.html" class="btn btn-outline-dark w-100 mt-3">Book This Room</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Presidential Suite -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card room-card h-100 shadow">
+                    <div class="position-relative">
+                        <img src="img/presed.png" alt="Presidential Suite" class="card-img-top">
+                        <span class="badge bg-warning text-dark price-badge">$300 / Night</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title fw-bold">Presidential Suite</h3>
+                        <div class="text-warning mb-2">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="card-text text-secondary">Our most luxurious suite with exceptional facilities.</p>
+                        <div class="room-info">
+                            <span><i class="bi bi-people"></i> 4 Guests</span>
+                            <span><i class="bi bi-water"></i> Pool Access</span>
+                        </div>
+                        <a href="booking.html" class="btn btn-outline-dark w-100 mt-3">Book This Room</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p class="text-warning fw-bold">OUR SERVICES</p>
+            <h2 class="display-5 fw-bold">Hotel Services</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card service-card h-100 text-center">
+                    <div class="card-body">
+                        <i class="bi bi-wifi service-icon"></i>
+                        <h3 class="fw-bold mt-3">Free WiFi</h3>
+                        <p class="text-secondary">Enjoy fast and reliable internet throughout the hotel.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card service-card h-100 text-center">
+                    <div class="card-body">
+                        <i class="bi bi-cup-hot service-icon"></i>
+                        <h3 class="fw-bold mt-3">Restaurant</h3>
+                        <p class="text-secondary">Enjoy delicious meals prepared by our professional chefs.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card service-card h-100 text-center">
+                    <div class="card-body">
+                        <i class="bi bi-water service-icon"></i>
+                        <h3 class="fw-bold mt-3">Swimming Pool</h3>
+                        <p class="text-secondary">Relax and enjoy our clean swimming pool.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card service-card h-100 text-center">
+                    <div class="card-body">
+                        <i class="bi bi-heart-pulse service-icon"></i>
+                        <h3 class="fw-bold mt-3">Fitness Center</h3>
+                        <p class="text-secondary">Stay active with our modern fitness facilities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About -->
+<section id="about" class="py-5">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-12 col-lg-6">
+                <img src="img/ebrohotel.png" alt="About Ebro Hotel" class="img-fluid rounded shadow about-img">
+            </div>
+            <div class="col-12 col-lg-6">
+                <p class="text-warning fw-bold">ABOUT US</p>
+                <h2 class="display-5 fw-bold">Welcome to Ebro Hotel</h2>
+                <p class="text-secondary">Ebro Hotel is a modern and comfortable hotel designed to provide guests with an unforgettable experience.</p>
+                <p class="text-secondary">From comfortable rooms to delicious food and excellent services, we are committed to making your stay special.</p>
+                <div class="row g-3 mt-3">
+                    <div class="col-6">
+                        <div class="about-box text-center p-3">
+                            <i class="bi bi-house-heart fs-2 text-warning"></i>
+                            <h5 class="fw-bold">Comfortable</h5>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="about-box text-center p-3">
+                            <i class="bi bi-shield-check fs-2 text-warning"></i>
+                            <h5 class="fw-bold">Secure</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p class="text-warning fw-bold">GET IN TOUCH</p>
+            <h2 class="display-5 fw-bold">Contact Us</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-12 col-lg-4">
+                <div class="d-flex flex-column gap-3">
+                    <div class="card contact-card">
+                        <div class="card-body text-center">
+                            <i class="bi bi-telephone-fill fs-1 text-warning"></i>
+                            <h4 class="fw-bold mt-2">Phone</h4>
+                            <p>+251 99624 6111</p>
+                        </div>
+                    </div>
+                    <div class="card contact-card">
+                        <div class="card-body text-center">
+                            <i class="bi bi-envelope-fill fs-1 text-warning"></i>
+                            <h4 class="fw-bold mt-2">Email</h4>
+                            <p>info@ebrohotel.com</p>
+                        </div>
+                    </div>
+                    <div class="card contact-card">
+                        <div class="card-body text-center">
+                            <i class="bi bi-geo-alt-fill fs-1 text-warning"></i>
+                            <h4 class="fw-bold mt-2">Location</h4>
+                            <p>Ethiopia</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-lg-8">
+                <div class="card shadow">
+                    <div class="card-header bg-dark text-white text-center">
+                        <h3 class="mb-0">Send Us a Message</h3>
+                    </div>
+                    <div class="card-body p-4">
+                        <div id="contactAlert" class="d-none" role="alert"></div>
+                        <form id="contactForm">
+                            <label for="contactName" class="form-label fw-bold">Name</label>
+                            <input type="text" id="contactName" maxlength="100" class="form-control mb-3" placeholder="Enter your name" required>
+                            <label for="contactEmail" class="form-label fw-bold">Email</label>
+                            <input type="email" id="contactEmail" maxlength="100" class="form-control mb-3" placeholder="Enter your email" required>
+                            <label for="contactSubject" class="form-label fw-bold">Subject</label>
+                            <input type="text" id="contactSubject" maxlength="150" class="form-control mb-3" placeholder="Enter subject" required>
+                            <label for="contactMessage" class="form-label fw-bold">Message</label>
+                            <textarea id="contactMessage" rows="5" class="form-control mb-3" placeholder="Write your message..." required></textarea>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-dark">Send Message</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-dark text-white py-5">
+    <div class="container">
+        <div class="row g-4 text-center">
+            <div class="col-12 col-md-4">
+                <h3 class="text-warning fw-bold">EbroHotel</h3>
+                <p class="text-secondary">Your comfort is our priority. Enjoy a peaceful and unforgettable stay.</p>
+            </div>
+            <div class="col-12 col-md-4">
+                <h4 class="text-warning fw-bold">Quick Links</h4>
+                <a href="#home" class="d-block text-white text-decoration-none">Home</a>
+                <a href="#rooms" class="d-block text-white text-decoration-none">Rooms</a>
+                <a href="#services" class="d-block text-white text-decoration-none">Services</a>
+                <a href="#about" class="d-block text-white text-decoration-none">About</a>
+                <a href="booking.html" class="d-block text-white text-decoration-none">Booking</a>
+                <a href="#contact" class="d-block text-white text-decoration-none">Contact</a>
+            </div>
+            <div class="col-12 col-md-4">
+                <h4 class="text-warning fw-bold">Follow Us</h4>
+                <div class="d-flex justify-content-center gap-3">
+                    <a href="#" class="text-info fs-3 social-icon"><i class="bi bi-telegram"></i></a>
+                    <a href="#" class="text-primary fs-3 social-icon"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="text-danger fs-3 social-icon"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="text-danger fs-3 social-icon"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <hr class="my-4">
+        <div class="text-center">
+            <p class="mb-0">© 2026 EbroHotel. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
