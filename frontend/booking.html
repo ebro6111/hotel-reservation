@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Room | Ebro Hotel</title>
+    <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark fixed-top">
+    <div class="container">
+        <a href="index.html" class="navbar-brand">EbroHotel</a>
+        <div class="d-flex gap-2">
+            <a href="index.html" class="btn btn-outline-light btn-sm">Home</a>
+            <a href="admin.html" class="btn btn-warning btn-sm">Reservations</a>
+        </div>
+    </div>
+</nav>
+<section id="booking" class="py-5 mt-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-9">
+                <div class="card shadow booking-card">
+                    <div class="card-header bg-dark text-white text-center">
+                        <h1 class="h3 mb-0" id="formTitle">Reservation Form</h1>
+                    </div>
+                    <div class="card-body p-4">
+                        <div id="message" class="d-none" role="alert"></div>
+                        <form id="bookingForm" class="row g-3">
+                            <div class="col-md-6">
+                                <label for="fullname" class="form-label fw-bold">Full Name</label>
+                                <input type="text" id="fullname" class="form-control" maxlength="100" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label fw-bold">Email</label>
+                                <input type="email" id="email" class="form-control" maxlength="100" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="phone" class="form-label fw-bold">Phone Number</label>
+                                <input type="tel" id="phone" class="form-control" maxlength="20" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="room" class="form-label fw-bold">Room Type</label>
+                                <select id="room" class="form-select" required>
+                                    <option value="">Select Room</option>
+                                    <option>Single Room</option>
+                                    <option>Double Room</option>
+                                    <option>Deluxe Room</option>
+                                    <option>Family Room</option>
+                                    <option>Executive Room</option>
+                                    <option>Presidential Suite</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="checkin" class="form-label fw-bold">Check-in Date</label>
+                                <input type="date" id="checkin" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="checkout" class="form-label fw-bold">Check-out Date</label>
+                                <input type="date" id="checkout" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="guests" class="form-label fw-bold">Guests</label>
+                                <select id="guests" class="form-select" required>
+                                    <option value="">Select Guests</option>
+                                    <option>1 Guest</option>
+                                    <option>2 Guests</option>
+                                    <option>3 Guests</option>
+                                    <option>4 Guests</option>
+                                    <option>5+ Guests</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label for="request" class="form-label fw-bold">Special Request</label>
+                                <textarea id="request" rows="4" class="form-control"></textarea>
+                            </div>
+                            <div class="col-12 d-grid">
+                                <button type="submit" id="submitBtn" class="btn btn-warning btn-lg fw-bold">Book Now</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<script src="script.js"></script>
+</body>
+</html>
