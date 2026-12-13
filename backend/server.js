@@ -62,6 +62,51 @@ async function readBooking(body = {}) {
 }
 
 
+app.post("/api/bookings", asyncHandler(async (req, res) => {
+    const { values, error } = await readBooking(req.body);
+    if (error) return res.status(400).json({ message: error });
+
+    const [result] = await db.promise().execute(
+        `INSERT INTO bookings (customer_id, room_id, checkin, checkout, guests, request)
+         VALUES (?, ?, ?, ?, ?, ?)`,
+        values
+    );
+    res.status(201).json({ message: "Reservation saved.", id: result.insertId });
+}));
+
+app.get("/api/bookings", asyncHandler(async (req, res) => {
+    const [rows] = await db.promise().query(`${BOOKINGS} ORDER BY b.id DESC`);
+    res.json(rows);
+}));
+
+app.get("/api/bookings/:id", asyncHandler(async (req, res) => {
+    const [rows] = await db.promise().execute(`${BOOKINGS} WHERE b.id = ?`, [req.params.id]);
+    if (!rows.length) return notFound(res);
+    res.json(rows[0]);
+}));
+
+app.put("/api/bookings/:id", asyncHandler(async (req, res) => {
+    const [found] = await db.promise().execute("SELECT id FROM bookings WHERE id = ?", [req.params.id]);
+    if (!found.length) return notFound(res);
+
+    const { values, error } = await readBooking(req.body);
+    if (error) return res.status(400).json({ message: error });
+
+    await db.promise().execute(
+        `UPDATE bookings SET customer_id = ?, room_id = ?, checkin = ?, checkout = ?,
+         guests = ?, request = ? WHERE id = ?`,
+        [...values, req.params.id]
+    );
+    res.json({ message: "Reservation updated." });
+}));
+
+app.delete("/api/bookings/:id", asyncHandler(async (req, res) => {
+    const [result] = await db.promise().execute("DELETE FROM bookings WHERE id = ?", [req.params.id]);
+    if (!result.affectedRows) return notFound(res);
+    res.json({ message: "Reservation deleted." });
+})); 
+
+
 app.listen(port,()=>{
      console.log(`Server running at http://localhost:${PORT}`)
 })
